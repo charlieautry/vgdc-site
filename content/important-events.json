@@ -2,17 +2,9 @@
   "items": [
     {
       "title": "Welcome to VGDC!",
-      "image": "",
+      "image": "/images/Official VGDC Fall 2026 Flyer.png",
       "description": "Hello everyone! The latest info for the club is posted on Discord, GroupMe, and Cowboy Central. We are working on getting the semester schedule planned out and will then have all of the events for the rest of the semester on here. Hope to see y'all at the club meetings!",
       "date": "Fall 2026",
-      "link": "",
-      "linkText": ""
-    },
-    {
-      "title": "VGDC Fall 2026 Kickoff!",
-      "image": "/images/VGDC_Fall_2026_Flyer.png",
-      "description": "Welcome to the fall 2026 semester and hope everyone had a good summer! Our first meeting will be Wednesday August 19 from 5:30 to 7:30 PM in Math Sciences (MSCS) 445! This meeting will be an introductory meeting for us to talk about the club and introduce all of the officers. It will also be a good chance to meet people, and we will have free pizza! See y'all there!",
-      "date": "August 19 2026",
       "link": "",
       "linkText": ""
     }
