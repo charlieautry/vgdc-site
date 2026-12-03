@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Img from '../components/Img';
 import { galleryImages } from '../data/gallery';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Thumbs, FreeMode } from 'swiper/modules';
@@ -29,11 +29,11 @@ export default function About() {
             {officersJson.items.map((officer) => (
               <div key={officer.name} className="bg-gray-800 rounded-lg overflow-hidden">
                 <div className="h-[32rem] overflow-hidden relative">
-                  <Image
+                  <Img
                     src={officer.image}
                     alt={officer.name}
-                    fill
-                    className={`object-cover ${officer.imageClass ?? ''}`.trim()}
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                    className={`absolute inset-0 h-full w-full object-cover ${officer.imageClass ?? ''}`.trim()}
                   />
                 </div>
                 <div className="p-6 bg-gray-800">
@@ -64,11 +64,12 @@ export default function About() {
               >
                 {galleryImages.map((image, index) => (
                   <SwiperSlide key={index} className="relative">
-                    <Image
+                    <Img
                       src={image}
                       alt={`Gallery image ${index + 1}`}
-                      fill
-                      className="object-contain bg-gray-800"
+                      sizes="(min-width: 1280px) 1216px, calc(100vw - 4rem)"
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-contain bg-gray-800"
                     />
                   </SwiperSlide>
                 ))}
@@ -92,11 +93,12 @@ export default function About() {
                 {galleryImages.map((image, index) => (
                   <SwiperSlide key={index} className="!h-auto">
                     <div className="aspect-square rounded-lg overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity relative">
-                      <Image
+                      <Img
                         src={image}
                         alt={`Thumbnail ${index + 1}`}
-                        fill
-                        className="object-cover bg-gray-800"
+                        sizes="(min-width: 1280px) 240px, 20vw"
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover bg-gray-800"
                       />
                     </div>
                   </SwiperSlide>
@@ -119,8 +121,13 @@ export default function About() {
                 ))}
                 {section.image && (
                   <div className="rounded-lg overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={section.image} alt={section.heading} className="w-full h-auto" />
+                    <Img
+                      src={section.image}
+                      alt={section.heading}
+                      sizes="(min-width: 1280px) 1152px, calc(100vw - 8rem)"
+                      loading="lazy"
+                      className="w-full h-auto"
+                    />
                   </div>
                 )}
               </div>

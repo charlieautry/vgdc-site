@@ -34,6 +34,8 @@ paste it in, and you're in.
   entry in the content list with these instructions.)
 - **Event flyers / jam covers / headshots**: use the image field on the entry
   itself — it uploads for you.
+- No need to shrink photos before uploading. The site makes smaller copies on
+  its own when it deploys, so a straight-off-the-phone picture is fine.
 
 ## Dates and times
 

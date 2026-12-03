@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import settings from '@/content/settings.json';
+import Img from './components/Img';
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -80,7 +81,7 @@ export default function Navigation() {
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex h-16 items-center">
           <Link href="/" className="mr-2 flex h-16 items-center md:mr-4">
-            <img src="/images/logo.png" alt="VGDC Logo" className="h-11 md:h-12" />
+            <Img src="/images/logo.png" alt="VGDC Logo" sizes="48px" className="h-11 md:h-12" />
           </Link>
 
           {/* Desktop / tablet */}

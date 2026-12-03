@@ -4,6 +4,7 @@ import { useState, useMemo, useRef, useSyncExternalStore } from 'react';
 import { resources, Resource } from '../data/resources';
 import { Listbox, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
+import Img from '../components/Img';
 
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array];
@@ -97,9 +98,11 @@ export default function Resources() {
 
         {resource.image && (
           <div className="mb-4">
-            <img 
-              src={resource.image} 
+            <Img
+              src={resource.image}
               alt={resource.title}
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+              loading="lazy"
               className="w-full h-48 object-cover rounded"
             />
           </div>

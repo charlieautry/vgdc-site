@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, FreeMode, Pagination } from 'swiper/modules';
+import Img from '../components/Img';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -52,17 +53,19 @@ function Cover({ src, alt }: { src?: string; alt: string }) {
   if (!src || failed) {
     return (
       <div className="flex h-full w-full items-center justify-center p-10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/logo.png" alt="" className="h-full w-full object-contain opacity-40" />
+        <Img src="/images/logo.png" alt="" sizes="256px" loading="lazy" className="h-full w-full object-contain opacity-40" />
       </div>
     );
   }
 
+  // covers are cropped square with object-cover, so the sizes run a bit wider
+  // than the slide itself (most itch covers are landscape)
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Img
       src={src}
       alt={alt}
+      sizes="(min-width: 1280px) 360px, (min-width: 1024px) 40vw, (min-width: 640px) 60vw, 100vw"
+      loading="lazy"
       ref={(el) => {
         if (el?.complete && el.naturalWidth === 0) setFailed(true);
       }}

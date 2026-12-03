@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import faqJson from '@/content/faq.json';
+import Img from './Img';
 
 interface FAQ {
   question: string;
@@ -24,9 +25,11 @@ export default function Footer() {
           {/* Left Half - Logo and Social Media */}
           <div className="flex flex-col items-center md:items-end md:pr-6 md:border-r md:border-gray-700 pb-12 md:pb-0">
             <div className="mb-6">
-              <img 
-                src="/images/logo.png" 
-                alt="VGDC Logo" 
+              <Img
+                src="/images/logo.png"
+                alt="VGDC Logo"
+                sizes="128px"
+                loading="lazy"
                 className="h-32 md:ml-auto"
               />
             </div>
@@ -40,9 +43,11 @@ export default function Footer() {
                 className="bg-gray-700 hover:bg-gray-600 p-4 rounded-lg transition-colors flex items-center justify-center"
                 aria-label="Campus Link"
               >
-                <img 
-                  src="/images/campuslink.png" 
-                  alt="Campus Link" 
+                <Img
+                  src="/images/campuslink.png"
+                  sizes="24px"
+                  loading="lazy"
+                  alt="Campus Link"
                   className="w-6 h-6 brightness-0 invert"
                 />
               </a>
@@ -67,9 +72,11 @@ export default function Footer() {
                 className="bg-gray-700 hover:bg-gray-600 p-4 rounded-lg transition-colors flex items-center justify-center"
                 aria-label="GroupMe"
               >
-                <img 
-                  src="/images/groupme.png" 
-                  alt="GroupMe" 
+                <Img
+                  src="/images/groupme.png"
+                  sizes="24px"
+                  loading="lazy"
+                  alt="GroupMe"
                   className="w-6 h-6 brightness-0 invert"
                 />
               </a>
@@ -81,9 +88,11 @@ export default function Footer() {
                 className="bg-gray-700 hover:bg-gray-600 p-4 rounded-lg transition-colors flex items-center justify-center"
                 aria-label="Linktree"
               >
-                <img 
-                  src="/images/linktree.svg" 
-                  alt="Linktree" 
+                <Img
+                  src="/images/linktree.svg"
+                  sizes="24px"
+                  loading="lazy"
+                  alt="Linktree"
                   className="w-6 h-6 brightness-0 invert"
                 />
               </a>

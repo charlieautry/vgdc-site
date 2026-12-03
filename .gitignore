@@ -42,3 +42,7 @@ next-env.d.ts
 
 # AI agents
 AGENTS.md
+
+# resized copies of public/images, made by scripts/optimize-images.js
+/public/_img/
+/app/data/images.json

@@ -4,6 +4,7 @@ import { useState, useMemo, useSyncExternalStore } from 'react';
 import { events, Event } from './data/events';
 import { importantEvents } from './data/importantEvents';
 import settings from '@/content/settings.json';
+import Img from './components/Img';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, FreeMode } from 'swiper/modules';
 
@@ -97,10 +98,11 @@ export default function Home() {
       <div className="relative bg-gradient-to-b from-gray-700/50 via-gray-800/30 to-transparent">
         {/* the banner is the page title, so it's the h1 */}
         <h1>
-          <img 
-            src="/images/leaderboard.png" 
+          <Img
+            src="/images/leaderboard.png"
             alt="OSU Video Game Development Club"
             className="w-full"
+            fetchPriority="high"
           />
         </h1>
       </div>
@@ -128,9 +130,10 @@ export default function Home() {
             <div className="text-center">
               {importantEvents[currentEvent].image && (
                 <div className="mb-6 rounded-lg overflow-hidden max-w-4xl mx-auto">
-                  <img 
-                    src={importantEvents[currentEvent].image} 
+                  <Img
+                    src={importantEvents[currentEvent].image}
                     alt={importantEvents[currentEvent].title}
+                    sizes="(min-width: 960px) 896px, calc(100vw - 6rem)"
                     className="w-full h-auto object-contain"
                   />
                 </div>
