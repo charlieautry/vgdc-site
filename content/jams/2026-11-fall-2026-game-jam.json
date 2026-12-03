@@ -1,0 +1,42 @@
+{
+  "title": "Fall 2026 Game  Jam",
+  "date": "2026-11",
+  "resultsUrl": "https://itch.io/jam/osu-game-jam-fall-2026/results",
+  "entries": [
+    {
+      "title": "Gunk Shot",
+      "author": "BlastDevelopment",
+      "image": "/images/pasted-image-1796314828606.png",
+      "link": "https://blastdevelopment.itch.io/gunkshot",
+      "place": 1
+    },
+    {
+      "title": "Red-Rum",
+      "author": "Jesmer7",
+      "image": "/images/pasted-image-1796314918509.png",
+      "link": "https://jesmer7.itch.io/red-rum",
+      "place": 2
+    },
+    {
+      "title": "Rift Repair",
+      "author": "Myanglioce",
+      "image": "/images/pasted-image-1796314995751.png",
+      "link": "https://myanglioce.itch.io/rift-repair",
+      "place": 3
+    },
+    {
+      "title": "AfterLife",
+      "author": "Seth Payne",
+      "image": "/images/pasted-image-1796315049353.png",
+      "link": "https://seth-payne.itch.io/afterlife",
+      "place": null
+    },
+    {
+      "title": "The Square Hole",
+      "author": "UnkownReckah, CurlyHairGoat",
+      "image": "/images/pasted-image-1796315103686.png",
+      "link": "https://unknownreckah.itch.io/the-square-hole",
+      "place": null
+    }
+  ]
+}
