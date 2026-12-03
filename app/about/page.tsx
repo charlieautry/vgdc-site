@@ -82,7 +82,7 @@ export default function About() {
                 watchSlidesProgress
                 slidesPerView={5}
                 spaceBetween={8}
-                className="w-full"
+                className="thumbs-strip w-full"
                 style={{
                   '--swiper-navigation-color': '#fff',
                   '--swiper-navigation-size': '20px',

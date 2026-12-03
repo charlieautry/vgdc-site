@@ -139,33 +139,39 @@ export default function Home() {
               <div className="flex justify-center items-center gap-4 mt-6">
                 <button
                   onClick={prevEvent}
-                  className="bg-gray-700 hover:bg-gray-600 p-1.5 rounded-full transition-all"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-700 transition-all hover:bg-gray-600 active:bg-gray-600 pointer-coarse:h-11 pointer-coarse:w-11"
                   aria-label="Previous event"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
                 
-                <div className="flex gap-2">
+                {/* the button is a big invisible hit area, the visible dot is the span */}
+                <div className="flex">
                   {importantEvents.map((_, index) => (
                     <button
                       key={index}
                       onClick={() => setCurrentEvent(index)}
-                      className={`w-2 h-2 rounded-full transition-all ${
-                        index === currentEvent ? 'bg-gray-400 w-8' : 'bg-gray-600'
-                      }`}
+                      className="flex h-11 items-center px-1 pointer-coarse:px-2"
                       aria-label={`Go to event ${index + 1}`}
-                    />
+                      aria-current={index === currentEvent ? 'true' : undefined}
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all ${
+                          index === currentEvent ? 'w-8 bg-gray-400' : 'w-2 bg-gray-600'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
                 
                 <button
                   onClick={nextEvent}
-                  className="bg-gray-700 hover:bg-gray-600 p-1.5 rounded-full transition-all"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-700 transition-all hover:bg-gray-600 active:bg-gray-600 pointer-coarse:h-11 pointer-coarse:w-11"
                   aria-label="Next event"
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </button>
@@ -179,7 +185,7 @@ export default function Home() {
           <div className="flex justify-end mb-4">
             <button
               onClick={() => setShowGrid(!showGrid)}
-              className="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all"
+              className="flex h-11 min-w-11 items-center justify-center rounded-lg bg-gray-800 px-4 transition-all hover:bg-gray-700 active:bg-gray-700"
               aria-label={showGrid ? 'Show Scroll View' : 'Show Grid View'}
             >
               {!showGrid ? (

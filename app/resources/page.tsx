@@ -124,7 +124,9 @@ export default function Resources() {
             href={resource.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded transition-all"
+            aria-label={`Open ${resource.title}`}
+            title={`Open ${resource.title}`}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-700 px-4 py-2 rounded transition-all"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -136,7 +138,7 @@ export default function Resources() {
           <a
             href={resource.url}
             download
-            className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 px-4 py-2 rounded transition-all"
+            className="inline-flex min-h-11 items-center gap-2 bg-green-600 hover:bg-green-700 active:bg-green-700 px-4 py-2 rounded transition-all"
           >
             Download File
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -203,7 +205,7 @@ export default function Resources() {
                   leaveFrom="opacity-100"
                   leaveTo="opacity-0"
                 >
-                  <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full sm:w-96 sm:right-0 overflow-auto rounded-lg bg-gray-800 border border-gray-700 py-2 text-base shadow-lg focus:outline-none">
+                  <Listbox.Options className="absolute z-10 mt-1 max-h-80 sm:max-h-60 w-full sm:w-96 sm:right-0 overflow-auto rounded-lg bg-gray-800 border border-gray-700 py-2 text-base shadow-lg focus:outline-none">
                     {/* Search input for tags */}
                     <div className="px-2 pb-2 mb-2 border-b border-gray-700">
                       <input
@@ -211,17 +213,17 @@ export default function Resources() {
                         placeholder="Search tags..."
                         value={tagSearchQuery}
                         onChange={(e) => setTagSearchQuery(e.target.value)}
-                        className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-gray-500"
+                        className="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-base sm:text-sm focus:outline-none focus:border-gray-500"
                         onClick={(e) => e.stopPropagation()}
                       />
                     </div>
-                    <div className="grid grid-cols-3 gap-1 px-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 px-2">
                       {filteredTags.map((tag) => (
                         <Listbox.Option
                           key={tag}
                           value={tag}
                           className={({ active }) =>
-                            `cursor-pointer select-none py-2 px-2 rounded ${
+                            `flex min-h-9 cursor-pointer select-none items-center py-2 px-2 rounded pointer-coarse:min-h-11 ${
                               active ? 'bg-gray-700' : ''
                             }`
                           }
@@ -245,7 +247,7 @@ export default function Resources() {
                         </Listbox.Option>
                       ))}
                       {filteredTags.length === 0 && (
-                        <div className="col-span-3 text-center text-gray-400 text-sm py-4">
+                        <div className="col-span-2 sm:col-span-3 text-center text-gray-400 text-sm py-4">
                           No tags found
                         </div>
                       )}
@@ -272,8 +274,9 @@ export default function Resources() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTags(selectedTags.filter(t => t !== tag))}
-                  className="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-full text-sm flex items-center gap-2 transition-colors"
+                  className="bg-blue-600 hover:bg-blue-700 active:bg-blue-700 px-3 py-1 pointer-coarse:py-2.5 rounded-full text-sm flex items-center gap-2 transition-colors"
                 >
+                  <span className="sr-only">Remove </span>
                   #{tag}
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -282,7 +285,7 @@ export default function Resources() {
               ))}
               <button
                 onClick={() => setSelectedTags([])}
-                className="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded-full text-sm transition-colors"
+                className="bg-gray-700 hover:bg-gray-600 active:bg-gray-600 px-3 py-1 pointer-coarse:py-2.5 rounded-full text-sm transition-colors"
               >
                 Clear all
               </button>

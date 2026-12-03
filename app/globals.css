@@ -96,3 +96,37 @@ img:not(svg) {
 a img:not(svg) {
   pointer-events: auto;
 }
+
+/* Swiper's arrows are only as big as --swiper-navigation-size (20-24px on
+   this site), way too small for a thumb. On touch screens give them an
+   invisible 44px hit area without making the icon any bigger. */
+@media (pointer: coarse) {
+  .swiper-button-prev::before,
+  .swiper-button-next::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+  }
+
+  /* same idea for the clickable pagination dots, plus a bit more room
+     between them so neighbours don't overlap */
+  .swiper {
+    --swiper-pagination-bullet-horizontal-gap: 8px;
+  }
+  .swiper-pagination-clickable .swiper-pagination-bullet {
+    position: relative;
+  }
+  .swiper-pagination-clickable .swiper-pagination-bullet::before {
+    content: '';
+    position: absolute;
+    inset: -10px -8px;
+  }
+
+  /* the arrows on the gallery thumbnail strip sit right on top of the
+     thumbnails, so on touch they'd steal taps meant for a photo. the strip
+     swipes fine without them */
+  .thumbs-strip .swiper-button-prev,
+  .thumbs-strip .swiper-button-next {
+    display: none;
+  }
+}

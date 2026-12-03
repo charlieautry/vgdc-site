@@ -43,7 +43,7 @@ const placeCardBg = (place?: number) =>
 
 function JamSection({ jam }: { jam: Jam }) {
   return (
-    <div className="bg-gray-800 rounded-lg p-8">
+    <div className="bg-gray-800 rounded-lg p-6 sm:p-8">
       <div className="mb-6">
         <h2 className="text-3xl font-bold mb-2">{jam.title}</h2>
         <p className="text-gray-400">{jam.entries.length} submissions</p>

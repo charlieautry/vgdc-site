@@ -98,11 +98,13 @@ export default function Footer() {
                 <div key={index} className="bg-gray-700 rounded-lg overflow-hidden">
                   <button
                     onClick={() => toggleFAQ(index)}
-                    className="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-600 transition-colors"
+                    aria-expanded={openIndex === index}
+                    aria-controls={`faq-${index}`}
+                    className="w-full px-6 py-4 text-left flex justify-between items-center gap-4 hover:bg-gray-600 transition-colors"
                   >
                     <span className="font-semibold text-white">{faq.question}</span>
                     <svg
-                      className={`w-5 h-5 transition-transform ${
+                      className={`w-5 h-5 shrink-0 transition-transform ${
                         openIndex === index ? 'rotate-180' : ''
                       }`}
                       fill="none"
@@ -113,6 +115,7 @@ export default function Footer() {
                     </svg>
                   </button>
                   <div
+                    id={`faq-${index}`}
                     className={`overflow-hidden transition-all duration-300 ${
                       openIndex === index ? 'max-h-96' : 'max-h-0'
                     }`}
