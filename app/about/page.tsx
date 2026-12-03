@@ -21,6 +21,7 @@ export default function About() {
   return (
     <main className="min-h-screen pb-8 bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-8 pt-8">
+        <h1 className="sr-only">About the OSU Video Game Development Club</h1>
         {/* Officers Section */}
         <section className="mb-16">
           <h2 className="text-3xl font-bold mb-6">{aboutJson.officersHeading}</h2>

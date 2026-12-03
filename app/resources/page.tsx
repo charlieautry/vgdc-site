@@ -1,33 +1,37 @@
 'use client';
 
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useSyncExternalStore } from 'react';
 import { resources, Resource } from '../data/resources';
 import { Listbox, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
 
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
+// The page is prerendered, so the HTML has to list resources in their normal
+// order (it used to shuffle in an effect, which meant the HTML said "0
+// resources found" until JS loaded). This flips to true only after hydration,
+// and that's when the random order kicks in.
+const noopSubscribe = () => () => {};
+const useHydrated = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
+
 export default function Resources() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [tagSearchQuery, setTagSearchQuery] = useState('');
   const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
-  const [displayedResources, setDisplayedResources] = useState<Resource[]>([]);
   const resourceRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const hydrated = useHydrated();
 
-  // Shuffle function
-  const shuffleArray = <T,>(array: T[]): T[] => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  };
-
-  const categories = useMemo(() => {
-    const cats = new Set(resources.map(r => r.category));
-    return ['All', ...Array.from(cats)];
-  }, []);
+  // shuffled once per visit, then filtering keeps that order so cards don't
+  // jump around while you type
+  const ordered = useMemo(() => (hydrated ? shuffleArray(resources) : resources), [hydrated]);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -43,26 +47,20 @@ export default function Resources() {
     );
   }, [allTags, tagSearchQuery]);
 
-  const filteredResources = useMemo(() => {
-    return resources.filter(resource => {
+  const displayedResources = useMemo(() => {
+    const query = searchQuery.toLowerCase();
+    return ordered.filter(resource => {
       const matchesSearch = 
-        resource.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        resource.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        resource.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-      
-      const matchesCategory = selectedCategory === 'All' || resource.category === selectedCategory;
+        resource.title.toLowerCase().includes(query) ||
+        resource.description.toLowerCase().includes(query) ||
+        resource.tags.some(tag => tag.toLowerCase().includes(query));
       
       const matchesTags = selectedTags.length === 0 || 
         selectedTags.every(selectedTag => resource.tags.includes(selectedTag));
       
-      return matchesSearch && matchesCategory && matchesTags;
+      return matchesSearch && matchesTags;
     });
-  }, [searchQuery, selectedCategory, selectedTags]);
-
-  // Shuffle resources whenever filtered results change
-  useEffect(() => {
-    setDisplayedResources(shuffleArray(filteredResources));
-  }, [filteredResources]);
+  }, [ordered, searchQuery, selectedTags]);
 
   const handleSurpriseMe = () => {
     const randomIndex = Math.floor(Math.random() * displayedResources.length);
@@ -84,7 +82,7 @@ export default function Resources() {
     const isHighlighted = highlightedIndex === index;
     return (
       <div 
-        key={index} 
+        key={`${resource.title}|${resource.url}`} 
         ref={(el) => { resourceRefs.current[index] = el; }}
         className={`bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-750 transition-all p-6 ${
           isHighlighted ? 'ring-4 ring-blue-500' : ''
@@ -115,6 +113,7 @@ export default function Resources() {
               title={resource.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
+              loading="lazy"
             />
           </div>
         )}
@@ -161,6 +160,7 @@ export default function Resources() {
   return (
     <main className="min-h-screen pb-8 bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-8 py-8">
+        <h1 className="sr-only">Game development resources</h1>
         {/* Search and Filter Bar */}
         <div className="mb-8">
           <div className="flex gap-4 flex-col sm:flex-row">

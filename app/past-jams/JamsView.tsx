@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, FreeMode, Pagination } from 'swiper/modules';
 
@@ -11,7 +12,7 @@ import 'swiper/css/pagination';
 export interface GameSubmission {
   title: string;
   author: string;
-  image: string;
+  image?: string;
   link: string;
   place?: number;
 }
@@ -40,6 +41,36 @@ const placeCardBg = (place?: number) =>
     : place === 3
     ? 'bg-gradient-to-br from-amber-700/20 to-gray-700'
     : 'bg-gray-700';
+
+// Cover art for a submission. Falls back to a logo placeholder when there's
+// no cover or the image won't load (one entry was hotlinking another site's
+// placeholder, which that site blocks). The ref catches an image that failed
+// before React hydrated, since onError never fires for that one.
+function Cover({ src, alt }: { src?: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div className="flex h-full w-full items-center justify-center p-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/logo.png" alt="" className="h-full w-full object-contain opacity-40" />
+      </div>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      ref={(el) => {
+        if (el?.complete && el.naturalWidth === 0) setFailed(true);
+      }}
+      onError={() => setFailed(true)}
+      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+    />
+  );
+}
 
 function JamSection({ jam }: { jam: Jam }) {
   return (
@@ -84,12 +115,7 @@ function JamSection({ jam }: { jam: Jam }) {
                     </div>
                   )}
                   <div className="aspect-square bg-gray-700 overflow-hidden relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={game.image}
-                      alt={game.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
+                    <Cover src={game.image} alt={game.title} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <div className={`p-4 ${placeCardBg(game.place)}`}>

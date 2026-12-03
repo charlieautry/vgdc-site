@@ -1,0 +1,11 @@
+# Cloudflare reads this at deploy, it's not served as a page.
+
+# Next puts a content hash in every filename under here, so a file never
+# changes once it exists. Let browsers keep them instead of re-checking
+# every visit.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
